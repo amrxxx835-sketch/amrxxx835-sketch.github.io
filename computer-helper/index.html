@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827">
+<title>مساعد الكمبيوتر</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--text:#172033;--muted:#64748b;--primary:#5267e8;--soft:#edf0ff;--line:#e5eaf2}
+.dark{--bg:#0c1220;--card:#151f31;--text:#edf2ff;--muted:#a5b1c6;--primary:#91a0ff;--soft:#252e4d;--line:#29364b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+header{padding:22px 18px 28px;background:linear-gradient(135deg,#18274b,#5368e8);color:white;border-radius:0 0 26px 26px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}h1{font-size:27px;margin:12px 0 4px}.sub{margin:0;color:#e1e7ff;font-size:14px}
+button,input{font:inherit}.theme{border:1px solid #ffffff55;background:#ffffff18;color:white;border-radius:12px;padding:8px 12px;cursor:pointer}
+.wrap{max-width:850px;margin:auto;padding:18px}.stats,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stats{grid-template-columns:repeat(3,1fr)}
+.stat,.card,.lesson,.panel{background:var(--card);border:1px solid var(--line);border-radius:17px}.stat{padding:12px;text-align:center}.stat b{display:block;font-size:21px;color:var(--primary)}.stat span,.muted{font-size:12px;color:var(--muted)}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 10px}.section-title h2{font-size:18px;margin:0}
+.search{width:100%;padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--text)}
+.card{padding:14px;text-align:right;color:var(--text);cursor:pointer}.emoji{font-size:24px}.card h3{font-size:14px;margin:6px 0 2px}.card p{font-size:12px;color:var(--muted);margin:0}
+.lesson-list{display:grid;gap:9px}.lesson{display:flex;align-items:center;gap:12px;padding:12px;color:var(--text);text-align:right;cursor:pointer}.num{width:35px;height:35px;border-radius:11px;background:var(--soft);color:var(--primary);display:grid;place-items:center}.done{margin-right:auto;color:#15956b}
+.panel{padding:18px}.hidden{display:none!important}.back{border:0;background:transparent;color:var(--primary);font-weight:bold;cursor:pointer;padding:0 0 12px}.panel h2{font-size:21px;margin:4px 0 10px}.panel p{color:var(--muted)}.tip{background:var(--soft);padding:12px;border-radius:12px;margin:14px 0}
+.primary,.secondary{border:0;background:var(--primary);color:white;padding:10px 15px;border-radius:12px;cursor:pointer}.secondary{background:var(--soft);color:var(--text);border:1px solid var(--line)}
+.options{display:grid;gap:9px;margin:14px 0}.option{padding:11px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;text-align:right;cursor:pointer}.correct{border-color:#15956b;background:#15956b18}.wrong{border-color:#d55;background:#d55a5518}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:28px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head>
+<body>
+<header><div class="top"><span>📘 تعلم ببساطة • خطوة بخطوة</span><button class="theme" id="theme">🌙 الوضع الليلي</button></div><h1>مساعد الكمبيوتر</h1><p class="sub">اتعلم الكمبيوتر من الصفر، وحل مشاكله بنفسك.</p></header>
+<main class="wrap">
+<div id="home">
+<div class="stats"><div class="stat"><b id="completed">0</b><span>دروس مكتملة</span></div><div class="stat"><b id="points">0</b><span>نقاطك</span></div><div class="stat"><b>مبتدئ</b><span>مستواك</span></div></div>
+<div class="section-title"><h2>🔎 ابحث عن درس أو مشكلة</h2></div><input class="search" id="search" placeholder="اكتب اسم الدرس أو المشكلة...">
+<div class="section-title"><h2>📚 الدروس</h2><button class="secondary" onclick="startQuiz()">اختبر معلوماتك</button></div><div class="lesson-list" id="lessons"></div>
+<div class="section-title"><h2>🧰 حل 20 مشكلة شائعة</h2><span class="muted">اضغط على المشكلة لعرض الحل</span></div><div class="grid" id="problems"></div>
+</div>
+<section id="detail" class="panel hidden"><button class="back" onclick="home()">← الرئيسية</button><div class="muted" id="cat"></div><h2 id="title"></h2><p id="body"></p><div class="tip">💡 نصيحة: نفّذ الخطوات بهدوء، ولا تحذف ملفات أو تغيّر إعدادات لا تعرفها.</div><button class="primary" id="mark">✓ علّم الدرس كمكتمل</button></section>
+<section id="quiz" class="panel hidden"><button class="back" onclick="home()">← الرئيسية</button><div class="muted">اختبر معلوماتك</div><h2 id="question"></h2><div class="options" id="options"></div><p id="feedback"></p><button class="primary hidden" id="next">التالي</button></section>
+<section id="help" class="panel hidden"><button class="back" onclick="home()">← الرئيسية</button><h2 id="helpTitle"></h2><p id="helpBody"></p></section>
+</main><footer>مساعد الكمبيوتر © 2026 — اتعلم كل يوم حاجة جديدة 🌟</footer>
+<script>
+const lessons=[
+['أساسيات الكمبيوتر','يعني إيه كمبيوتر؟','الكمبيوتر جهاز إلكتروني يستقبل البيانات ويعالجها ويعرض النتائج. تستخدمه في الدراسة والكتابة والتصفح. الشاشة تعرض المعلومات، والكيبورد للكتابة، والماوس للتحكم.'],
+['أساسيات الكمبيوتر','التعرّف على سطح المكتب','سطح المكتب هو الشاشة الرئيسية بعد تشغيل Windows. ستجد الأيقونات وشريط المهام وقائمة ابدأ. افتح ابدأ للوصول إلى البرامج والإعدادات.'],
+['أساسيات الكمبيوتر','استخدام الماوس','النقرة اليسرى تختار، والنقرتان تفتحان، واليمنى تعرض خيارات. عجلة الماوس تساعدك على التمرير.'],
+['Windows','فتح برنامج وإغلاقه','افتح قائمة ابدأ واكتب اسم البرنامج. احفظ عملك قبل إغلاق النافذة من علامة ×.'],
+['Windows','إنشاء مجلد جديد','افتح المكان المطلوب، اضغط بزر الماوس الأيمن في مساحة فارغة، اختر جديد ثم مجلد، واكتب الاسم.'],
+['Windows','نسخ الملفات ونقلها','Ctrl+C للنسخ وCtrl+V للصق. للنقل استخدم Ctrl+X ثم Ctrl+V. تأكد من اختيار الملف الصحيح.'],
+['الإنترنت','يعني إيه متصفح؟','المتصفح برنامج لفتح المواقع مثل Chrome وEdge وFirefox. اكتب عنوان الموقع في شريط العنوان.'],
+['الإنترنت','ما هو عنوان IP؟','عنوان IP يعرّف جهازًا على شبكة ويساعد الأجهزة على توصيل البيانات إلى وجهتها.'],
+['الإنترنت','ما وظيفة DNS؟','DNS يساعد في تحويل اسم الموقع إلى عنوان IP يفهمه الكمبيوتر.'],
+['الأمان الرقمي','كلمة مرور قوية','استخدم كلمة مرور طويلة وفريدة لكل حساب، ولا تشاركها أو ترسل رموز التحقق لأي شخص.'],
+['الأمان الرقمي','التعرّف على التصيّد','احذر الرسائل المستعجلة والروابط الغريبة والجوائز الوهمية. افتح الموقع الرسمي بنفسك.'],
+['الأمان الرقمي','التحديثات والنسخ الاحتياطي','التحديثات تصلح الأخطاء وتحسن الأمان. احتفظ بنسخة من ملفاتك المهمة في مكان آمن.'],
+['الكيبورد','اختصارات مفيدة','Ctrl+C نسخ، Ctrl+V لصق، Ctrl+X قص، Ctrl+Z تراجع، Ctrl+S حفظ، Alt+Tab تبديل النوافذ.'],
+['الكيبورد','مفاتيح مهمة','Enter للتأكيد، Backspace لمسح الحرف السابق، Delete لمسح العنصر المحدد، وEsc للإلغاء.']
+];
+const problems=[
+['🐢','الكمبيوتر بطيء','أغلق البرامج التي لا تستخدمها ثم أعد تشغيل الجهاز. تأكد من وجود مساحة تخزين كافية، ولا تحذف ملفات النظام.'],
+['📶','الإنترنت لا يعمل','تأكد من اتصال Wi-Fi وإيقاف وضع الطيران. جرّب موقعًا آخر، ثم أعد تشغيل الراوتر بعد موافقة المسؤول عنه.'],
+['🔊','الصوت لا يعمل','تأكد أن الصوت غير مكتوم، وارفع مستواه واختر السماعة الصحيحة من إعدادات الصوت. جرّب ملفًا صوتيًا آخر.'],
+['🖱️','الماوس لا يعمل','افصل الماوس وأعد توصيله بمنفذ USB آخر. إن كان لاسلكيًا افحص البطارية ومستقبل USB.'],
+['⌨️','الكيبورد لا يكتب','افحص التوصيل وجرّب منفذ USB آخر. بدّل لغة الكتابة باستخدام Win+Space ثم أعد تشغيل الجهاز عند الحاجة.'],
+['💾','المساحة ممتلئة','افتح الإعدادات ثم النظام ثم التخزين لمعرفة الملفات الكبيرة. احذف فقط ملفاتك الشخصية التي لا تحتاجها، ولا تحذف مجلدات Windows.'],
+['🖥️','الشاشة سوداء','تأكد أن الشاشة تعمل والكابلات ثابتة وارفع السطوع. في Windows جرّب Win+Ctrl+Shift+B مرة واحدة. إذا استمرت المشكلة اطلب مساعدة فني.'],
+['⏳','برنامج لا يستجيب','انتظر قليلًا. إذا استمر، افتح إدارة المهام بـCtrl+Shift+Esc وحدد البرنامج ثم إنهاء المهمة. قد تفقد تغييرات غير محفوظة.'],
+['🌐','المتصفح لا يفتح المواقع','تأكد من الإنترنت وجرب موقعًا آخر. أغلق المتصفح وافتحه واكتب العنوان بشكل صحيح. لا تثبت إضافات مجهولة.'],
+['⬇️','التحميل لا يكتمل','افحص الاتصال والمساحة. أوقف التحميل واستأنفه إذا كان الموقع يدعم ذلك، وحمّل البرامج من مواقعها الرسمية.'],
+['🖨️','الطابعة لا تطبع','تأكد أنها تعمل وبها ورق وحبر، وافحص الكابل أو Wi-Fi واختر الطابعة الصحيحة. ألغِ مهمة الطباعة العالقة وجرب صفحة اختبار.'],
+['🕒','الوقت والتاريخ خطأ','افتح الإعدادات ثم الوقت واللغة ثم التاريخ والوقت. فعّل ضبط الوقت تلقائيًا إذا كان متاحًا.'],
+['🔵','البلوتوث لا يتصل','تأكد أن البلوتوث يعمل على الجهازين وأنهما قريبان. أوقفه وشغله ثم أعد الاقتران.'],
+['📷','الكاميرا لا تعمل','تأكد أنها متصلة وغير مغطاة. راجع إعدادات الخصوصية في Windows واسمح للتطبيق باستخدام الكاميرا.'],
+['🎙️','الميكروفون لا يعمل','اختر الميكروفون الصحيح من إعدادات الصوت وتأكد أنه غير مكتوم، ثم راجع أذونات التطبيق.'],
+['🔑','لا أستطيع تسجيل الدخول','راجع اسم المستخدم وكلمة المرور وحالة Caps Lock ولغة الكيبورد. استخدم الاسترداد الرسمي ولا تشارك رمز التحقق.'],
+['🚫','نوافذ منبثقة كثيرة','لا تضغط على الإعلانات المشبوهة. راجع أذونات إشعارات المتصفح وأزل المواقع غير المعروفة وافحص الجهاز ببرنامج موثوق.'],
+['📄','ملف لا يفتح','تأكد من امتداد الملف والبرنامج المناسب. لا تغيّر الامتداد عشوائيًا ولا تفتح مرفقات مجهولة.'],
+['📦','لا أستطيع تثبيت برنامج','تأكد من المساحة وحمّل من الموقع الرسمي. قد تحتاج موافقة مسؤول الجهاز. لا توقف الحماية لتجاوز التحذيرات.'],
+['🔋','البطارية تفرغ بسرعة','خفّض سطوع الشاشة وأغلق البرامج غير الضرورية. إذا انتفخت البطارية أو ارتفعت حرارتها بشدة، أوقف استخدام الجهاز واطلب فنيًا.']
+];
+const $=id=>document.getElementById(id);let done=JSON.parse(localStorage.getItem('pc_done')||'[]'),current=-1,qi=0;
+function save(){localStorage.setItem('pc_done',JSON.stringify(done));$('completed').textContent=done.length;$('points').textContent=done.length*10}
+function drawLessons(list=lessons){$('lessons').innerHTML=list.map((x,i)=>'<button class="lesson" onclick="openLesson('+lessons.indexOf(x)+')"><span class="num">'+(lessons.indexOf(x)+1)+'</span><span><b>'+x[1]+'</b><div class="muted">'+x[0]+'</div></span><span class="done">'+(done.includes(lessons.indexOf(x))?'✓':'')+'</span></button>').join('')||'<p class="muted">لا توجد نتائج.</p>'}
+function drawProblems(list=problems){$('problems').innerHTML=list.map((p,i)=>'<button class="card" onclick="showProblem('+problems.indexOf(p)+')"><span class="emoji">'+p[0]+'</span><h3>'+p[1]+'</h3><p>اضغط لعرض الحل</p></button>').join('')||'<p class="muted">لا توجد نتائج.</p>'}
+function hide(){['home','detail','quiz','help'].forEach(x=>$(x).classList.add('hidden'))}function home(){hide();$('home').classList.remove('hidden')}
+function openLesson(i){current=i;hide();$('detail').classList.remove('hidden');$('cat').textContent=lessons[i][0];$('title').textContent=lessons[i][1];$('body').textContent=lessons[i][2];$('mark').disabled=done.includes(i);$('mark').textContent=done.includes(i)?'✓ الدرس مكتمل':'✓ علّم الدرس كمكتمل'}
+$('mark').onclick=()=>{if(current>=0&&!done.includes(current)){done.push(current);save();$('mark').disabled=true;$('mark').textContent='✓ تم تسجيل الدرس'}};
+function showProblem(i){hide();$('help').classList.remove('hidden');$('helpTitle').textContent=problems[i][0]+' '+problems[i][1];$('helpBody').textContent=problems[i][2]}
+$('search').oninput=e=>{let q=e.target.value.trim().toLowerCase();drawLessons(lessons.filter(x=>x.join(' ').toLowerCase().includes(q)));drawProblems(problems.filter(x=>x.join(' ').toLowerCase().includes(q)))};
+const qs=[['ما وظيفة DNS؟',['تحويل اسم الموقع إلى عنوان IP','زيادة سطوع الشاشة','حذف الملفات'],0],['ما اختصار النسخ؟',['Ctrl+V','Ctrl+C','Ctrl+Z'],1],['كيف تتعامل مع رابط يطلب كلمة مرورك بشكل مفاجئ؟',['أفتحه فورًا','أرسل كلمة المرور','لا أفتحه وأتحقق من المصدر'],2]];
+function startQuiz(){hide();$('quiz').classList.remove('hidden');qi=0;question()}
+function question(){$('feedback').textContent='';$('next').classList.add('hidden');let q=qs[qi];$('question').textContent=(qi+1)+' من '+qs.length+' — '+q[0];$('options').innerHTML=q[1].map((a,i)=>'<button class="option" onclick="answer('+i+')">'+a+'</button>').join('')}
+function answer(i){let q=qs[qi];[...$('options').children].forEach((b,n)=>{b.disabled=true;if(n===q[2])b.classList.add('correct');else if(n===i)b.classList.add('wrong')});$('feedback').textContent=i===q[2]?'إجابة صحيحة! أحسنت.':'الإجابة الصحيحة: '+q[1][q[2]];$('next').classList.remove('hidden');$('next').textContent=qi===qs.length-1?'إنهاء':'السؤال التالي'}
+$('next').onclick=()=>{if(++qi<qs.length)question();else home()};
+$('theme').onclick=()=>{document.body.classList.toggle('dark');let d=document.body.classList.contains('dark');$('theme').textContent=d?'☀️ الوضع النهاري':'🌙 الوضع الليلي';localStorage.setItem('pc_theme',d?'dark':'light')};
+if(localStorage.getItem('pc_theme')==='dark'){document.body.classList.add('dark');$('theme').textContent='☀️ الوضع النهاري'}
+drawLessons();drawProblems();save();
+</script></body></html>
