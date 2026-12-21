@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>مساعد الكمبيوتر</title>
 <style>
 :root{--bg:#f4f7fb;--card:#fff;--text:#172033;--muted:#64748b;--primary:#5267e8;--soft:#edf0ff;--line:#e5eaf2}
@@ -9,7 +9,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
 header{padding:22px 18px 28px;background:linear-gradient(135deg,#18274b,#5368e8);color:white;border-radius:0 0 26px 26px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}h1{font-size:27px;margin:12px 0 4px}.sub{margin:0;color:#e1e7ff;font-size:14px}
-button,input{font:inherit}.theme{border:1px solid #ffffff55;background:#ffffff18;color:white;border-radius:12px;padding:8px 12px;cursor:pointer}
+button,input{font:inherit}.theme,.install{border:1px solid #ffffff55;background:#ffffff18;color:white;border-radius:12px;padding:8px 12px;cursor:pointer}.install{display:inline-flex;align-items:center;gap:6px;font-weight:bold}.install svg{width:18px;height:18px;fill:currentColor}
 .wrap{max-width:850px;margin:auto;padding:18px}.stats,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stats{grid-template-columns:repeat(3,1fr)}
 .stat,.card,.lesson,.panel{background:var(--card);border:1px solid var(--line);border-radius:17px}.stat{padding:12px;text-align:center}.stat b{display:block;font-size:21px;color:var(--primary)}.stat span,.muted{font-size:12px;color:var(--muted)}
 .section-title{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 10px}.section-title h2{font-size:18px;margin:0}
@@ -23,7 +23,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:28px}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style></head>
 <body>
-<header><div class="top"><span>📘 تعلم ببساطة • خطوة بخطوة</span><button class="theme" id="theme">🌙 الوضع الليلي</button></div><h1>مساعد الكمبيوتر</h1><p class="sub">اتعلم الكمبيوتر من الصفر، وحل مشاكله بنفسك.</p></header>
+<header><div class="top"><span>📘 تعلم ببساطة • خطوة بخطوة</span><div style="display:flex;gap:8px;align-items:center"><button class="install" id="install" type="button" title="تثبيت التطبيق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span>تثبيت التطبيق</span></button><button class="theme" id="theme">🌙 الوضع الليلي</button></div></div><h1>مساعد الكمبيوتر</h1><p class="sub">اتعلم الكمبيوتر من الصفر، وحل مشاكله بنفسك.</p></header>
 <main class="wrap">
 <div id="home">
 <div class="stats"><div class="stat"><b id="completed">0</b><span>دروس مكتملة</span></div><div class="stat"><b id="points">0</b><span>نقاطك</span></div><div class="stat"><b>مبتدئ</b><span>مستواك</span></div></div>
@@ -91,4 +91,13 @@ $('next').onclick=()=>{if(++qi<qs.length)question();else home()};
 $('theme').onclick=()=>{document.body.classList.toggle('dark');let d=document.body.classList.contains('dark');$('theme').textContent=d?'☀️ الوضع النهاري':'🌙 الوضع الليلي';localStorage.setItem('pc_theme',d?'dark':'light')};
 if(localStorage.getItem('pc_theme')==='dark'){document.body.classList.add('dark');$('theme').textContent='☀️ الوضع النهاري'}
 drawLessons();drawProblems();save();
+let installPrompt=null;
+const installButton=$('install');
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installButton.hidden=false});
+installButton.onclick=async()=>{
+  if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}
+  else if(window.matchMedia('(display-mode: standalone)').matches){alert('التطبيق مثبت بالفعل على جهازك.')}
+  else{alert('لتثبيت الموقع كتطبيق: افتح قائمة المتصفح ⋮ ثم اختر "تثبيت مساعد الكمبيوتر" أو "Install app". إذا لم يظهر الخيار، افتح الموقع في Chrome أو Edge وتأكد من اتصالك بالإنترنت.')}
+};
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 </script></body></html>
