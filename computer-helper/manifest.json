@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "مساعد الكمبيوتر",
+  "short_name": "مساعد الكمبيوتر",
+  "description": "تعلم أساسيات الكمبيوتر وحل المشكلات خطوة بخطوة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#101827",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
