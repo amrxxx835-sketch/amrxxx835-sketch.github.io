@@ -147,7 +147,7 @@ document.querySelectorAll("[data-category]").forEach(btn=>btn.addEventListener("
 $("savedOnlyBtn").addEventListener("click",()=>{savedOnly=!savedOnly;$("savedOnlyBtn").classList.toggle("primary",savedOnly);render();});
 $("themeBtn").addEventListener("click",()=>{theme=theme==="dark"?"light":"dark";applyTheme();});
 function openModal(){$("addModal").classList.add("show");$("newTitle").focus();}
-function closeModal(){$("addModal").classList.remove("show");$("addForm").reset();}
+function closeModal(){if(reminderTarget){location.reload();return;} $("addModal").classList.remove("show");$("addForm").reset();}
 $("addBtn").addEventListener("click",openModal);$("closeModal").addEventListener("click",closeModal);$("cancelAdd").addEventListener("click",closeModal);$("addModal").addEventListener("click",e=>{if(e.target===$("addModal"))closeModal();});
 $("addForm").addEventListener("submit",e=>{
  e.preventDefault();
