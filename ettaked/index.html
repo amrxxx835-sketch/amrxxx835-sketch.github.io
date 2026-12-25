@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="اتأكد - أدوات عربية تساعدك على فحص الرسائل والأخبار والصور والمتاجر المشبوهة والتعلم الرقمي.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>اتأكد | قبل ما تصدّق، اتأكد</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#101d30;--panel2:#15243a;--text:#edf4ff;--muted:#9aabc2;--line:#263b56;--brand:#51d6be;--brand2:#8ee6d7;--accent:#7d9bff;--warn:#f5c66b;--danger:#ff7f86;--good:#67d6a5;--shadow:0 18px 50px #0005}
+[data-theme="light"]{color-scheme:light;--bg:#f3f6fb;--panel:#fff;--panel2:#edf2f8;--text:#17263a;--muted:#62738a;--line:#d9e2ed;--brand:#087f73;--brand2:#0a9b8c;--accent:#4969d8;--warn:#94630a;--danger:#c23f50;--good:#087e50;--shadow:0 14px 36px #23354a14}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(900px 430px at 90% -10%,#1c5a5740,transparent 65%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}button,input,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:20px}.header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,var(--brand),#397bd5);display:grid;place-items:center;color:#051722;font-size:25px;font-weight:bold;box-shadow:0 8px 24px #2fcbb533}.brand h1{margin:0;font-size:23px}.brand p{margin:0;color:var(--muted);font-size:12px}.head-actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:9px 14px;display:inline-flex;gap:7px;align-items:center;justify-content:center;text-decoration:none}.btn:hover{border-color:var(--brand)}.primary{background:var(--brand);color:#05211e;border-color:transparent;font-weight:bold}.quiet{background:transparent}.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:center;padding:30px;border:1px solid #3a877c66;border-radius:24px;background:linear-gradient(120deg,#102b35,#142c4b 66%,#193d4e);box-shadow:var(--shadow);color:#f0fffc}.hero h2{font-size:clamp(25px,4vw,38px);line-height:1.3;margin:0 0 10px}.hero p{color:#c7dedf;margin:0 0 18px}.hero-art{min-height:160px;display:grid;place-items:center;position:relative}.shield{width:140px;height:160px;clip-path:polygon(50% 0,92% 17%,86% 70%,50% 100%,14% 70%,8% 17%);background:linear-gradient(145deg,#53e0bf,#4386da);display:grid;place-items:center;color:#09242c;font-size:67px;filter:drop-shadow(0 14px 25px #0006)}.hero-pills{display:flex;gap:8px;flex-wrap:wrap}.pill{border:1px solid #ffffff35;background:#ffffff12;padding:6px 11px;border-radius:99px;font-size:12px;color:#e4fffa}.privacy{margin:15px 0;padding:11px 14px;border:1px solid var(--line);background:var(--panel);border-radius:13px;color:var(--muted);font-size:13px;display:flex;gap:10px;align-items:flex-start}.privacy b{color:var(--brand)}.tabs{display:flex;gap:8px;overflow:auto;padding:8px 0 14px;margin:18px 0 4px;scrollbar-width:thin}.tab{flex:0 0 auto;border:1px solid var(--line);color:var(--muted);background:var(--panel);border-radius:12px;padding:10px 13px}.tab.active{background:var(--brand);color:#05211e;border-color:var(--brand);font-weight:bold}.view{display:none}.view.active{display:block}.section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:20px 0 12px}.section-title h2{margin:0;font-size:23px}.section-title p{margin:3px 0 0;color:var(--muted);font-size:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:var(--shadow);margin:12px 0}.field{display:grid;gap:7px;margin:12px 0}.field label{font-weight:bold;font-size:14px}.field textarea,.field input{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:12px;padding:12px;outline:none}.field textarea{min-height:145px;resize:vertical}.field textarea:focus,.field input:focus{border-color:var(--brand);box-shadow:0 0 0 3px #51d6be20}.hint{font-size:12px;color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.result{margin-top:15px;border:1px solid var(--line);border-radius:15px;padding:15px;background:var(--panel2)}.result[hidden]{display:none}.verdict{display:flex;gap:10px;align-items:center;font-weight:bold;font-size:18px}.dot{width:12px;height:12px;border-radius:50%;background:var(--warn)}.verdict.high .dot{background:var(--danger)}.verdict.low .dot{background:var(--good)}.result ul{margin:10px 0;padding-right:20px}.result li{margin:6px 0}.meter{height:9px;background:var(--line);border-radius:50px;overflow:hidden;margin:11px 0}.meter span{display:block;height:100%;width:0;background:var(--warn);transition:width .25s}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.tool-card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px}.tool-card h3{margin:0 0 5px}.tool-card p{margin:0;color:var(--muted);font-size:13px}.checklist{display:grid;gap:8px;margin-top:12px}.checkrow{padding:10px 12px;border-radius:11px;background:var(--bg);border:1px solid var(--line);font-size:13px}.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.links a{font-size:13px}.upload{display:block;border:1px dashed var(--brand);padding:18px;border-radius:14px;text-align:center;background:var(--bg);cursor:pointer}.upload input{display:none}.preview{margin-top:12px;display:grid;place-items:center;min-height:90px;max-height:360px;overflow:hidden;border-radius:12px;background:var(--bg)}.preview img,.preview video{max-width:100%;max-height:340px;object-fit:contain}.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.meta div{background:var(--bg);border:1px solid var(--line);padding:9px;border-radius:10px;font-size:12px;overflow-wrap:anywhere}.meta b{display:block;color:var(--muted);font-weight:normal}.course{border:1px solid var(--line);border-radius:13px;margin:9px 0;overflow:hidden}.course summary{cursor:pointer;padding:12px 14px;font-weight:bold;background:var(--panel2)}.course-body{padding:13px;color:var(--muted);font-size:13px}.course-body li{margin:6px 0}.quiz-q{padding:13px;background:var(--bg);border:1px solid var(--line);border-radius:12px;margin:10px 0}.quiz-q button{display:block;width:100%;text-align:right;margin:7px 0}.quiz-q button.correct{border-color:var(--good);color:var(--good)}.quiz-q button.wrong{border-color:var(--danger);color:var(--danger)}.notice{font-size:12px;color:var(--muted);margin-top:12px}.footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 0 12px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 15px;border-radius:12px;box-shadow:var(--shadow);z-index:20;display:none}.toast.show{display:block}.mini-stat{display:flex;gap:8px;flex-wrap:wrap}.mini-stat span{background:var(--panel2);border:1px solid var(--line);padding:6px 10px;border-radius:9px;font-size:12px}
+@media(max-width:700px){.wrap{padding:13px}.header{align-items:flex-start}.brand h1{font-size:19px}.hero{grid-template-columns:1fr;padding:21px}.hero-art{min-height:100px}.shield{width:95px;height:110px;font-size:48px}.grid2{grid-template-columns:1fr}.meta{grid-template-columns:1fr 1fr}.section-title h2{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="header">
+ <div class="brand"><div class="logo">✓</div><div><h1>اتأكد</h1><p>قبل ما تصدّق، اتأكد.</p></div></div>
+ <div class="head-actions"><button class="btn quiet" id="themeBtn" type="button">☀️ المظهر</button><button class="btn primary" id="installBtn" type="button" hidden>⬇ تثبيت التطبيق</button></div>
+</header>
+<section class="hero">
+ <div><h2>خليك أذكى من الخداع الرقمي.</h2><p>افحص مؤشرات الرسائل المشبوهة، تحقّق من الأخبار، راجع الصور والمتاجر، واتعلّم خطوات الحماية بنفسك.</p><div class="hero-pills"><span class="pill">🔒 أدوات محلية</span><span class="pill">🧭 خطوات واضحة</span><span class="pill">📱 عربي ومناسب للموبايل</span></div></div>
+ <div class="hero-art"><div class="shield">✓</div></div>
+</section>
+<div class="privacy"><span>🛡️</span><div><b>خصوصيتك أولًا:</b> أدوات الفحص الأساسية تعمل داخل متصفحك ولا ترسل النصوص أو الملفات إلى خادم. نتائجها مؤشرات مساعدة وليست ضمانًا بأن المحتوى آمن أو صحيح.</div></div>
+
+<nav class="tabs" aria-label="أدوات اتأكد">
+ <button class="tab active" data-view="messages">📩 فحص الرسائل</button>
+ <button class="tab" data-view="news">📰 تحقق من الأخبار</button>
+ <button class="tab" data-view="media">🖼️ فحص الصور</button>
+ <button class="tab" data-view="shops">🛒 فحص المتاجر</button>
+ <button class="tab" data-view="learn">🎓 اتعلم واحمِ نفسك</button>
+</nav>
+
+<section class="view active" id="view-messages">
+ <div class="section-title"><div><h2>فحص رسالة أو رابط</h2><p>الصق الرسالة كما وصلتك، وسنوضح العلامات التي تستحق الانتباه.</p></div></div>
+ <div class="card">
+  <div class="field"><label for="messageInput">نص الرسالة أو الرابط</label><textarea id="messageInput" placeholder="مثال: مبروك! ربحت جائزة كبيرة، اضغط هنا وأدخل كلمة المرور أو رمز التحقق..."></textarea><div class="hint">احذف أي بيانات شخصية أو رموز تحقق قبل لصق الرسالة.</div></div>
+  <div class="actions"><button class="btn primary" id="scanMessage" type="button">افحص الرسالة</button><button class="btn" id="sampleMessage" type="button">جرّب مثالًا</button><button class="btn quiet" id="clearMessage" type="button">مسح</button></div>
+  <div class="result" id="messageResult" hidden></div>
+ </div>
+ <div class="grid2">
+  <div class="tool-card"><h3>علامات تستحق الانتباه</h3><p>استعجال شديد، طلب كلمة مرور أو رمز تحقق، جائزة غير متوقعة، رابط مختصر أو عنوان غريب.</p></div>
+  <div class="tool-card"><h3>قاعدة مهمة</h3><p>لا تضغط الرابط ولا ترد على الرسالة. افتح التطبيق أو الموقع الرسمي بنفسك وتواصل مع الجهة من وسيلة موثوقة.</p></div>
+ </div>
+</section>
+
+<section class="view" id="view-news">
+ <div class="section-title"><div><h2>تحقّق من خبر أو ادعاء</h2><p>حوّل الخبر إلى أسئلة قابلة للتحقق وابحث عن مصادر مستقلة.</p></div></div>
+ <div class="card">
+  <div class="field"><label for="claimInput">اكتب الخبر أو الادعاء</label><textarea id="claimInput" placeholder="مثال: خبر يقول إن تطبيقًا مشهورًا سيغلق حسابات كل المستخدمين غدًا..."></textarea></div>
+  <div class="actions"><button class="btn primary" id="checkClaim" type="button">جهّز خطوات التحقق</button><button class="btn" id="clearClaim" type="button">مسح</button></div>
+  <div class="result" id="claimResult" hidden></div>
+ </div>
+ <div class="grid2">
+  <div class="tool-card"><h3>مصادر للبحث</h3><p>قارن التغطية بين مؤسسات إخبارية مستقلة، وابحث عن البيان أو الوثيقة الأصلية.</p><div class="links"><a class="btn" href="https://www.google.com/search?tbm=nws" target="_blank" rel="noopener">Google News</a><a class="btn" href="https://www.google.com/search?q=Google+Fact+Check+Explorer" target="_blank" rel="noopener">Fact Check Explorer</a></div></div>
+  <div class="tool-card"><h3>لا تتسرع في الحكم</h3><p>غياب الخبر من مصدر واحد لا يثبت أنه كاذب، ووجوده في مواقع كثيرة لا يثبت أنه صحيح.</p></div>
+ </div>
+</section>
+
+<section class="view" id="view-media">
+ <div class="section-title"><div><h2>فحص صورة أو فيديو</h2><p>راجع الملف بصريًا ومعلوماته الأساسية، ثم استخدم البحث العكسي عند الحاجة.</p></div></div>
+ <div class="card">
+  <label class="upload" for="mediaFile"><strong>📎 اختر صورة أو فيديو من جهازك</strong><br><span class="hint">لن يتم رفع الملف إلى الموقع. المعاينة محلية داخل المتصفح.</span><input id="mediaFile" type="file" accept="image/*,video/*"></label>
+  <div class="preview" id="mediaPreview"><span class="hint">ستظهر معاينة الملف هنا.</span></div>
+  <div class="meta" id="mediaMeta" hidden></div>
+  <div class="result" id="mediaAdvice">
+   <strong>قائمة فحص سريعة</strong>
+   <div class="checklist">
+    <div class="checkrow">هل عثرت على الصورة نفسها بتاريخ أقدم أو في سياق مختلف؟</div>
+    <div class="checkrow">هل تتطابق الظلال والانعكاسات والمنظور مع المشهد؟</div>
+    <div class="checkrow">هل توجد حواف غريبة أو كتابة مشوهة أو تفاصيل غير متناسقة؟</div>
+    <div class="checkrow">هل يوجد مصدر أصلي موثوق أو نسخة أطول من الفيديو؟</div>
+   </div>
+  </div>
+  <div class="links"><a class="btn" href="https://lens.google.com/" target="_blank" rel="noopener">بحث بصري Google Lens</a><a class="btn" href="https://www.bing.com/visualsearch" target="_blank" rel="noopener">Bing Visual Search</a></div>
+  <p class="notice">هذه الأدوات لا تستطيع وحدها إثبات أن صورة مولّدة بالذكاء الاصطناعي أو حقيقية. لا ترفع صورًا خاصة أو حساسة إلى خدمات خارجية.</p>
+ </div>
+</section>
+
+<section class="view" id="view-shops">
+ <div class="section-title"><div><h2>فحص متجر أو رابط شراء</h2><p>نراجع شكل الرابط وبعض المؤشرات الواضحة قبل التعامل معه.</p></div></div>
+ <div class="card">
+  <div class="field"><label for="shopInput">رابط المتجر</label><input id="shopInput" type="text" placeholder="https://example.com" inputmode="url" autocomplete="off"></div>
+  <div class="actions"><button class="btn primary" id="scanShop" type="button">افحص الرابط</button><button class="btn" id="sampleShop" type="button">مثال للتجربة</button></div>
+  <div class="result" id="shopResult" hidden></div>
+ </div>
+ <div class="grid2">
+  <div class="tool-card"><h3>قبل الدفع</h3><p>تحقق من اسم الشركة وعنوانها وسياسة الاسترجاع ووسائل الاتصال. ابحث عن تقييمات مستقلة خارج موقع المتجر.</p></div>
+  <div class="tool-card"><h3>احذر</h3><p>الخصومات غير المنطقية، والتحويل إلى حساب شخصي، وطلب بيانات سرية أو رموز تحقق، كلها أسباب للتوقف والتحقق.</p></div>
+ </div>
+</section>
+
+<section class="view" id="view-learn">
+ <div class="section-title"><div><h2>اتعلم واحمِ نفسك</h2><p>دروس قصيرة واختبار بسيط. تقدمك يُحفظ على هذا الجهاز.</p></div><div class="mini-stat"><span id="learnStat">0 من 4 دروس</span><span id="quizStat">الاختبار: لم تبدأ</span></div></div>
+ <div class="card">
+  <details class="course"><summary>1. احمِ حساباتك</summary><div class="course-body"><ul><li>استخدم كلمة مرور طويلة وفريدة لكل حساب.</li><li>فعّل المصادقة متعددة العوامل من إعدادات الحساب الرسمية.</li><li>لا تشارك رمز التحقق مع أي شخص، حتى لو ادّعى أنه من الدعم.</li></ul><button class="btn small primary completeLesson" data-lesson="1" type="button">علّمت الدرس كمكتمل</button></div></details>
+  <details class="course"><summary>2. اكتشف رسائل التصيّد</summary><div class="course-body"><ul><li>افحص عنوان المرسل والرابط بعناية.</li><li>لا تستسلم للتهديد أو الاستعجال أو الجوائز غير المتوقعة.</li><li>افتح الموقع الرسمي بنفسك بدل الضغط على رابط الرسالة.</li></ul><button class="btn small primary completeLesson" data-lesson="2" type="button">علّمت الدرس كمكتمل</button></div></details>
+  <details class="course"><summary>3. تحقق من الأخبار والصور</summary><div class="course-body"><ul><li>ابحث عن تاريخ النشر والمصدر الأصلي والسياق الكامل.</li><li>قارن الخبر مع أكثر من مصدر مستقل وموثوق.</li><li>استخدم البحث العكسي عن الصور، ولا تعتمد على كاشف آلي واحد.</li></ul><button class="btn small primary completeLesson" data-lesson="3" type="button">علّمت الدرس كمكتمل</button></div></details>
+  <details class="course"><summary>4. تسوّق بأمان</summary><div class="course-body"><ul><li>تأكد من نطاق المتجر وبيانات التواصل وسياسة الإرجاع.</li><li>لا تستخدم روابط الدفع التي وصلتك من حسابات مجهولة.</li><li>احتفظ بإيصال الدفع، وتواصل مع البنك عبر قنواته الرسمية عند الشك.</li></ul><button class="btn small primary completeLesson" data-lesson="4" type="button">علّمت الدرس كمكتمل</button></div></details>
+  <div class="meter"><span id="learnMeter"></span></div>
+ </div>
+ <div class="card">
+  <h3 style="margin-top:0">اختبر معلوماتك</h3><p class="hint">5 أسئلة قصيرة مع توضيح الإجابة.</p><div id="quizArea"><button class="btn primary" id="startQuiz" type="button">ابدأ الاختبار</button></div>
+ </div>
+ <div class="actions"><button class="btn" id="exportProgress" type="button">تصدير تقدمي كملف JSON</button><button class="btn quiet" id="resetProgress" type="button">مسح التقدم المحفوظ</button></div>
+</section>
+
+<footer class="footer">اتأكد © 2026 • أداة توعية ومساعدة، وليست جهة اعتماد أو ضمان أمني.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var toastTimer;
+function toast(message){var t=$("toast");t.textContent=message;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},2600);}
+document.querySelectorAll(".tab").forEach(function(btn){btn.addEventListener("click",function(){document.querySelectorAll(".tab").forEach(function(b){b.classList.remove("active");});document.querySelectorAll(".view").forEach(function(v){v.classList.remove("active");});btn.classList.add("active");$("view-"+btn.dataset.view).classList.add("active");});});
+var theme=localStorage.getItem("ettakedTheme")||"dark";
+function applyTheme(){document.documentElement.setAttribute("data-theme",theme);$("themeBtn").textContent=theme==="dark"?"☀️ المظهر الفاتح":"🌙 المظهر الداكن";}
+applyTheme();$("themeBtn").addEventListener("click",function(){theme=theme==="dark"?"light":"dark";localStorage.setItem("ettakedTheme",theme);applyTheme();});
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function setResult(el,html){el.innerHTML=html;el.hidden=false;}
+function safeText(s){return escapeHTML(s).replace(/\n/g,"<br>");}
+function openLink(url,label){return '<a class="btn" href="'+url+'" target="_blank" rel="noopener">'+label+'</a>';}
+
+$("sampleMessage").addEventListener("click",function(){$("messageInput").value="مبروك! ربحت جائزة بقيمة 50,000 جنيه. اضغط على الرابط bit.ly/claim-prize خلال 10 دقائق وأرسل كلمة المرور ورمز التحقق لاستلام الجائزة.";});
+$("clearMessage").addEventListener("click",function(){$("messageInput").value="";$("messageResult").hidden=true;});
+$("scanMessage").addEventListener("click",function(){
+ var text=$("messageInput").value.trim();if(!text){toast("اكتب الرسالة أولًا.");return;}
+ var checks=[
+  {re:/كلمة المرور|password|رمز التحقق|otp|رمز الدخول|كود التفعيل|بيانات البطاقة|رقم البطاقة/i,points:4,title:"الرسالة تطلب معلومات سرية أو رمز تحقق."},
+  {re:/خلال دقائق|فورًا|حالاً|عاجل|آخر فرصة|سيتم إغلاق|سيتم ايقاف|سيتم إيقاف|تحذير نهائي|immediately|urgent|within \d+/i,points:2,title:"تستخدم ضغطًا زمنيًا أو تهديدًا للاستعجال."},
+  {re:/ربحت|مبروك|جائزة|هدية مجانية|اربح|مكافأة|تحويل مالي|ربح مضمون|free gift|winner|claim prize/i,points:2,title:"تَعِد بجائزة أو مكسب غير متوقع."},
+  {re:/bit\.ly|tinyurl|t\.co|cutt\.ly|rb\.gy|shorturl|is\.gd/i,points:3,title:"تحتوي على رابط مختصر يخفي العنوان النهائي."},
+  {re:/https?:\/\/[^\s]+/i,points:0,title:"تحتوي على رابط؛ تحقق من اسم النطاق حرفًا بحرف قبل فتحه."},
+  {re:/whatsapp|واتساب|تلجرام|telegram|دعم فني|خدمة العملاء|تحقق من حسابك|تأكيد الحساب/i,points:1,title:"تدّعي أنها من دعم أو خدمة حساب؛ تأكد من قناة التواصل الرسمية."},
+  {re:/حول الآن|حوّل الآن|ادفع الآن|رسوم بسيطة|مقدم|تحويل فوري|محفظة إلكترونية/i,points:2,title:"تطلب دفعًا أو تحويلًا سريعًا."}
+ ];
+ var score=0,findings=[];checks.forEach(function(c){if(c.re.test(text)){score+=c.points;findings.push(c.title);}});
+ var urls=text.match(/https?:\/\/[^\s]+|(?:www\.)?[a-z0-9-]+\.(?:com|net|org|info|xyz|top|site|click|online|store|eg)(?:\/[^\s]*)?/ig)||[];
+ urls.forEach(function(u){try{var p=new URL(u.indexOf("http")===0?u:"https://"+u);if(p.protocol!=="https:"){score+=2;findings.push("الرابط لا يستخدم HTTPS.");}if(p.hostname.indexOf("xn--")>=0){score+=2;findings.push("اسم النطاق يحتوي على ترميز قد يُستخدم لإخفاء أحرف متشابهة.");}if(/^\d{1,3}(\.\d{1,3}){3}$/.test(p.hostname)){score+=2;findings.push("الرابط يستخدم عنوان IP بدل اسم نطاق مألوف.");}}catch(e){}});
+ var level=score>=6?"high":score>=3?"medium":"low";
+ var title=level==="high"?"مؤشرات اشتباه مرتفعة":level==="medium"?"توجد مؤشرات تستحق الحذر":"لم تظهر مؤشرات كثيرة في الفحص المبدئي";
+ var advice=level==="high"?"لا تضغط الرابط ولا ترسل أموالًا أو بيانات. تواصل مع الجهة عبر تطبيقها أو موقعها الرسمي.":level==="medium"?"توقف وتحقق من المرسل والرابط عبر قناة رسمية مستقلة.":"عدم ظهور مؤشرات لا يعني أن الرسالة آمنة. تحقق من المصدر قبل أي إجراء.";
+ if(!findings.length)findings.push("لم نعثر على الأنماط الشائعة التي يفحصها هذا الإصدار. قد توجد أساليب احتيال لا يكتشفها الفحص.");
+ setResult($("messageResult"),'<div class="verdict '+level+'"><span class="dot"></span>'+title+'</div><div class="meter"><span style="width:'+Math.min(100,score*12)+'%;background:'+(level==="high"?"var(--danger)":level==="medium"?"var(--warn)":"var(--good)")+'"></span></div><strong>ما الذي لاحظناه؟</strong><ul>'+findings.map(function(x){return "<li>"+escapeHTML(x)+"</li>";}).join("")+'</ul><div class="notice"><b>الخطوة التالية:</b> '+advice+'</div><p class="notice">النتيجة تحليل محلي تقريبي وليست فحصًا جنائيًا للرابط أو إثباتًا للاحتيال.</p>');
+});
+
+$("clearClaim").addEventListener("click",function(){$("claimInput").value="";$("claimResult").hidden=true;});
+$("checkClaim").addEventListener("click",function(){
+ var claim=$("claimInput").value.trim();if(!claim){toast("اكتب الادعاء أولًا.");return;}
+ var encoded=encodeURIComponent(claim);
+ var searches=[
+  ["بحث عام عن الادعاء","https://www.google.com/search?q="+encoded],
+  ["بحث في الأخبار","https://www.google.com/search?tbm=nws&q="+encoded],
+  ["بحث تحقق الحقائق","https://www.google.com/search?q="+encodeURIComponent('"'+claim+'" fact check')],
+  ["بحث في Reuters","https://www.google.com/search?q="+encodeURIComponent("site:reuters.com "+claim)],
+  ["بحث في AP News","https://www.google.com/search?q="+encodeURIComponent("site:apnews.com "+claim)]
+ ];
+ setResult($("claimResult"),'<div class="verdict"><span class="dot"></span>خطة تحقق جاهزة — لم يتم إثبات الادعاء بعد</div><div class="checklist"><div class="checkrow"><b>1.</b> ابحث عن المصدر الأصلي: بيان رسمي أو وثيقة أو تصريح كامل.</div><div class="checkrow"><b>2.</b> تحقق من تاريخ النشر؛ قد يكون الخبر قديمًا أو خارج سياقه.</div><div class="checkrow"><b>3.</b> قارن التفاصيل مع مصدرين مستقلين على الأقل.</div><div class="checkrow"><b>4.</b> افصل بين ما يقوله المصدر وبين العنوان أو التعليق المضاف.</div><div class="checkrow"><b>5.</b> ابحث عن تصحيح أو تحديث لاحق قبل مشاركة الخبر.</div></div><p><b>الادعاء المدخل:</b><br>'+safeText(claim)+'</p><div class="links">'+searches.map(function(x){return openLink(x[1],x[0]);}).join("")+'</div><p class="notice">الروابط تفتح نتائج بحث خارجية. اتأكد من تاريخ كل نتيجة ومصدرها، ولا تعتبر كثرة المواقع وحدها دليلًا على الصحة.</p>');
+});
+
+var mediaURL=null;
+$("mediaFile").addEventListener("change",function(){
+ var file=this.files&&this.files[0];if(!file)return;
+ if(file.size>80*1024*1024){toast("الملف أكبر من 80 ميجابايت. اختر ملفًا أصغر.");this.value="";return;}
+ if(mediaURL)URL.revokeObjectURL(mediaURL);mediaURL=URL.createObjectURL(file);
+ var preview=$("mediaPreview"),meta=$("mediaMeta");preview.innerHTML="";meta.hidden=false;
+ var isImage=file.type.indexOf("image/")===0,isVideo=file.type.indexOf("video/")===0;
+ if(isImage){var img=document.createElement("img");img.alt="معاينة الصورة المختارة";img.src=mediaURL;preview.appendChild(img);img.onload=function(){meta.innerHTML='<div><b>الأبعاد</b>'+img.naturalWidth+" × "+img.naturalHeight+" بكسل</div>"+meta.innerHTML;};}
+ else if(isVideo){var video=document.createElement("video");video.src=mediaURL;video.controls=true;preview.appendChild(video);video.onloadedmetadata=function(){var d=$("videoDuration");if(d)d.textContent=video.duration.toFixed(1)+" ثانية";};}
+ else{preview.textContent="نوع الملف غير مدعوم للمعاينة.";}
+ var size=file.size<1024*1024?(file.size/1024).toFixed(1)+" KB":(file.size/1024/1024).toFixed(2)+" MB";
+ meta.innerHTML='<div><b>اسم الملف</b>'+escapeHTML(file.name)+'</div><div><b>نوع الملف</b>'+escapeHTML(file.type||"غير معروف")+'</div><div><b>الحجم</b>'+size+'</div><div><b>تاريخ آخر تعديل</b>'+new Date(file.lastModified).toLocaleString("ar-EG")+'</div><div><b>مدة الفيديو</b><span id="videoDuration">—</span></div>';
+ $("mediaAdvice").innerHTML='<strong>راجع هذه النقاط بنفسك</strong><div class="checklist"><div class="checkrow">هل ظهرت الصورة نفسها قبل تاريخ الحدث المزعوم؟</div><div class="checkrow">هل يتطابق المكان والطقس والملابس مع التاريخ والموقع؟</div><div class="checkrow">هل توجد نسخة أصلية أو فيديو كامل من المصدر؟</div><div class="checkrow">هل توجد تفاصيل غير منطقية أو آثار تحرير واضحة؟</div></div><p class="notice">الاسم والتاريخ والأبعاد يمكن تعديلها، لذلك لا تثبت أصالة الملف. المعاينة محلية ولا يتم رفعه تلقائيًا.</p>';
+});
+
+$("sampleShop").addEventListener("click",function(){$("shopInput").value="http://secure-prize-example.xyz/login";});
+$("scanShop").addEventListener("click",function(){
+ var raw=$("shopInput").value.trim();if(!raw){toast("اكتب رابط المتجر أولًا.");return;}
+ var url;try{url=new URL(raw.indexOf("://")<0?"https://"+raw:raw);if(!/^https?:$/.test(url.protocol))throw new Error("protocol");}catch(e){setResult($("shopResult"),'<div class="verdict high"><span class="dot"></span>صيغة الرابط غير صالحة</div><p>اكتب عنوان موقع صحيحًا مثل example.com.</p>');return;}
+ var host=url.hostname.toLowerCase(),flags=[],score=0;
+ if(url.protocol!=="https:"){score+=2;flags.push("الرابط لا يستخدم HTTPS. لا تدخل أي بيانات.");}
+ if(host.indexOf("xn--")>=0){score+=3;flags.push("اسم النطاق يتضمن ترميزًا لأحرف دولية؛ راجع تهجئة النطاق بعناية.");}
+ if(/^\d{1,3}(\.\d{1,3}){3}$/.test(host)){score+=3;flags.push("عنوان الموقع رقم IP وليس اسم نطاق متجر معتاد.");}
+ if(host.split(".").length>4){score+=1;flags.push("اسم النطاق يحتوي على مستويات فرعية كثيرة؛ تحقق من النطاق الأساسي.");}
+ if((host.match(/-/g)||[]).length>=3){score+=1;flags.push("اسم النطاق يحتوي على شرطات كثيرة.");}
+ if(/\.(xyz|top|click|work|buzz|gq|tk|ml|cf|loan|zip)$/i.test(host)){score+=2;flags.push("امتداد النطاق يستدعي تدقيقًا إضافيًا؛ الامتداد وحده لا يثبت الاحتيال.");}
+ if(url.username||url.password){score+=3;flags.push("الرابط يتضمن بيانات دخول مضمنة قبل اسم النطاق، وهذا غير معتاد وخطير.");}
+ if(/login|verify|secure|gift|prize|official|support|free|claim/i.test(host)){score+=1;flags.push("اسم النطاق يستخدم كلمات مثل login أو prize؛ تحقق من أنه النطاق الرسمي فعلًا.");}
+ if(!flags.length)flags.push("لم تظهر مؤشرات شكلية واضحة في الرابط، لكن ذلك لا يثبت موثوقية المتجر.");
+ var level=score>=5?"high":score>=2?"medium":"low";
+ var lookup="https://www.google.com/search?q="+encodeURIComponent('"'+host+'" reviews scam');
+ setResult($("shopResult"),'<div class="verdict '+level+'"><span class="dot"></span>'+(level==="high"?"مؤشرات شكلية تستدعي الحذر":level==="medium"?"تحقق إضافي مطلوب":"لا توجد مؤشرات شكلية كثيرة")+'</div><p><b>النطاق المقروء:</b> '+escapeHTML(host)+'</p><ul>'+flags.map(function(x){return "<li>"+escapeHTML(x)+"</li>";}).join("")+'</ul><div class="notice"><b>قبل الشراء:</b> ابحث عن اسم المتجر وتجارب العملاء وسياسة الاسترجاع، وقارن النطاق بالموقع الرسمي المعروف.</div><div class="links">'+openLink(lookup,"ابحث عن تقييمات وتحذيرات")+'</div><p class="notice">هذا فحص لصيغة الرابط فقط؛ لا يتصل بالموقع ولا يفحص سمعته أو شهادته أو محتواه. HTTPS لا يعني أن المتجر موثوق.</p>');
+});
+
+var progress=JSON.parse(localStorage.getItem("ettakedProgress")||'{"lessons":[],"quizBest":0}');
+if(!Array.isArray(progress.lessons))progress.lessons=[];
+function saveProgress(){localStorage.setItem("ettakedProgress",JSON.stringify(progress));renderProgress();}
+function renderProgress(){var count=progress.lessons.length;$("learnStat").textContent=count+" من 4 دروس";$("learnMeter").style.width=(count/4*100)+"%";$("quizStat").textContent="أفضل نتيجة: "+(progress.quizBest||0)+"/5";}
+document.querySelectorAll(".completeLesson").forEach(function(btn){var id=Number(btn.dataset.lesson);if(progress.lessons.indexOf(id)>=0)btn.textContent="✓ مكتمل";btn.addEventListener("click",function(){if(progress.lessons.indexOf(id)<0){progress.lessons.push(id);saveProgress();btn.textContent="✓ مكتمل";toast("تم حفظ تقدمك على هذا الجهاز.");}else toast("هذا الدرس مسجل كمكتمل.");});});
+renderProgress();
+var questions=[
+ {q:"وصلتك رسالة تطلب رمز التحقق بحجة أنها من الدعم. ماذا تفعل؟",a:["أرسل الرمز بسرعة","لا أشارك الرمز وأتواصل عبر التطبيق الرسمي","أعيد إرسالها لأصدقائي"],c:1,why:"رموز التحقق سرية، والدعم الحقيقي لا يحتاج منك مشاركتها."},
+ {q:"ما الذي يثبت أن الخبر صحيح؟",a:["أنه منتشر جدًا","أن عنوانه مثير","وجود مصدر أصلي وأدلة ومصادر مستقلة"],c:2,why:"الانتشار لا يثبت الصحة. ابحث عن الوثيقة أو التصريح الأصلي وقارن الأدلة."},
+ {q:"هل وجود HTTPS يضمن أن المتجر موثوق؟",a:["نعم دائمًا","لا، فهو يشفر الاتصال ولا يثبت نزاهة المتجر","يعني أن المنتج أصلي"],c:1,why:"HTTPS يحمي الاتصال، لكنه لا يضمن أن صاحب الموقع صادق."},
+ {q:"ما فائدة البحث العكسي عن الصور؟",a:["معرفة مكان ظهور الصورة سابقًا","إثبات أن الصورة أصلية قطعًا","كشف كل الصور المعدلة"],c:0,why:"قد يساعد في العثور على نسخ أقدم أو سياق مختلف، لكنه لا يقدم إثباتًا قطعيًا."},
+ {q:"ما التصرف الأفضل عند الشك في رابط دفع؟",a:["أفتحه من الرسالة","أدخل بياناتي للتجربة","أفتح تطبيق الجهة الرسمي بنفسي وأتحقق"],c:2,why:"استخدم التطبيق أو الموقع الرسمي الذي تكتبه بنفسك، ولا تعتمد على رابط مجهول."}
+ ];
+$("startQuiz").addEventListener("click",function(){var area=$("quizArea"),idx=0,score=0;function draw(){if(idx>=questions.length){if(score>progress.quizBest)progress.quizBest=score;saveProgress();area.innerHTML='<h3>انتهى الاختبار! نتيجتك '+score+' من 5</h3><p class="hint">تم حفظ أفضل نتيجة على هذا الجهاز.</p><button class="btn primary" id="againQuiz" type="button">أعد الاختبار</button>'; $("againQuiz").addEventListener("click",function(){$("startQuiz").click();});return;}var q=questions[idx];area.innerHTML='<div class="quiz-q"><b>السؤال '+(idx+1)+' من 5</b><p>'+escapeHTML(q.q)+'</p><div id="answers"></div><p id="why" class="hint"></p></div>';q.a.forEach(function(answer,i){var b=document.createElement("button");b.type="button";b.className="btn";b.textContent=answer;b.addEventListener("click",function(){if(area.dataset.answered==="1")return;area.dataset.answered="1";var right=i===q.c;if(right)score++;b.classList.add(right?"correct":"wrong");var all=area.querySelectorAll(".quiz-q button");all.forEach(function(x,j){x.disabled=true;if(j===q.c)x.classList.add("correct");});$("why").textContent=(right?"إجابة صحيحة. ":"راجع الإجابة. ")+q.why;var n=document.createElement("button");n.type="button";n.className="btn primary";n.textContent=idx===4?"عرض النتيجة":"السؤال التالي";n.addEventListener("click",function(){idx++;area.dataset.answered="0";draw();});area.querySelector(".quiz-q").appendChild(n);});$("answers").appendChild(b);});}area.dataset.answered="0";draw();});
+$("exportProgress").addEventListener("click",function(){var data={product:"اتأكد",exportedAt:new Date().toISOString(),progress:progress};var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ettaked-progress.json";a.click();URL.revokeObjectURL(a.href);});
+$("resetProgress").addEventListener("click",function(){if(confirm("هل تريد مسح تقدم الدروس وأفضل نتيجة؟")){progress={lessons:[],quizBest:0};saveProgress();document.querySelectorAll(".completeLesson").forEach(function(b){b.textContent="علّمت الدرس كمكتمل";});$("quizArea").innerHTML='<button class="btn primary" id="startQuiz" type="button">ابدأ الاختبار</button>';$("startQuiz").addEventListener("click",function(){toast("أعد تحميل الصفحة لبدء اختبار جديد.");});}});
+
+var installPrompt=null;var ib=$("installBtn");
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();installPrompt=e;ib.hidden=false;});
+ib.addEventListener("click",async function(){if(!installPrompt){toast("استخدم قائمة المتصفح ثم اختر تثبيت التطبيق أو Add to Home screen.");return;}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;ib.hidden=true;});
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){/* التطبيق يظل يعمل دون وضع عدم الاتصال. */});});}
+})();
+</script>
+</body>
+</html>
