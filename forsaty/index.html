@@ -150,7 +150,13 @@ function openModal(){$("addModal").classList.add("show");$("newTitle").focus();}
 function closeModal(){$("addModal").classList.remove("show");$("addForm").reset();}
 $("addBtn").addEventListener("click",openModal);$("closeModal").addEventListener("click",closeModal);$("cancelAdd").addEventListener("click",closeModal);$("addModal").addEventListener("click",e=>{if(e.target===$("addModal"))closeModal();});
 $("addForm").addEventListener("submit",e=>{
- e.preventDefault();let url;try{url=new URL($("newUrl").value.trim());if(!["http:","https:"].includes(url.protocol))throw new Error();}catch(err){toast("اكتب رابطًا صحيحًا يبدأ بـ https://");return;}
+ e.preventDefault();
+ if(reminderTarget){
+  const d=$("reminderDate").value;
+  if(!d){toast("حدد التاريخ أولًا.");return;}
+  downloadICS(reminderTarget,d);$("addModal").classList.remove("show");restoreForm();toast("تم تنزيل ملف التذكير.");return;
+ }
+ let url;try{url=new URL($("newUrl").value.trim());if(!["http:","https:"].includes(url.protocol))throw new Error();}catch(err){toast("اكتب رابطًا صحيحًا يبدأ بـ https://");return;}
  const item={id:"mine-"+Date.now(),title:$("newTitle").value.trim(),category:$("newCategory").value,level:$("newLevel").value,cost:$("newCost").value,deadline:$("newDeadline").value,desc:$("newDescription").value.trim()||"فرصة أضافها المستخدم. راجع المصدر الرسمي لمعرفة التفاصيل.",url:url.href,source:"إضافة شخصية",verified:today,custom:true};
  custom.push(item);save();closeModal();category="all";savedOnly=false;document.querySelectorAll("[data-category]").forEach(x=>x.classList.toggle("active",x.dataset.category==="all"));render();toast("تم حفظ الفرصة على جهازك.");
 });
@@ -162,13 +168,13 @@ function openReminder(item){
  $("modalTitle").textContent="متابعة موعد: "+item.title;
  $("addForm").innerHTML='<div class="field"><label for="reminderDate">تاريخ الموعد الذي تريد تذكّرَه</label><input id="reminderDate" type="date" value="'+escapeHTML(date)+'" min="'+today+'" required></div><p class="hint">سننشئ ملف تقويم يمكنك فتحه وإضافته إلى تقويم جهازك. الموقع نفسه لا يرسل إشعارات وهو مغلق.</p><div class="actions"><button class="btn primary" type="submit">إنشاء تذكير تقويم</button><button class="btn" id="cancelReminder" type="button">إلغاء</button></div>';
  $("cancelReminder").addEventListener("click",()=>{modal.classList.remove("show");restoreForm();});
- $("addForm").onsubmit=function(e){e.preventDefault();const d=$("reminderDate").value;if(!d){toast("حدد التاريخ أولًا.");return;}downloadICS(reminderTarget,d);modal.classList.remove("show");restoreForm();toast("تم تنزيل ملف التذكير.");};
+
 }
 function restoreForm(){location.reload();}
 function downloadICS(item,date){
- const dt=date.replace(/-/g,"");const endDate=new Date(date+"T12:00:00");endDate.setHours(endDate.getHours()+1);const end=endDate.getFullYear()+String(endDate.getMonth()+1).padStart(2,"0")+String(endDate.getDate()).padStart(2,"0")+"T"+String(endDate.getHours()).padStart(2,"0")+String(endDate.getMinutes()).padStart(2,"0")+"00";
+ const dt=date.replace(/-/g,"");const endDate=new Date(date+"T00:00:00");endDate.setDate(endDate.getDate()+1);const end=endDate.getFullYear()+String(endDate.getMonth()+1).padStart(2,"0")+String(endDate.getDate()).padStart(2,"0");
  const clean=s=>String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
- const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Forsaty//AR","CALSCALE:GREGORIAN","BEGIN:VEVENT","UID:"+item.id+"-"+dt+"@forsaty","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,""),"DTSTART;VALUE=DATE:"+dt,"DTEND:"+end,"SUMMARY:"+clean("موعد متابعة: "+item.title),"DESCRIPTION:"+clean("راجع شروط الفرصة على المصدر الرسمي: "+item.url),"URL:"+item.url,"BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:"+clean("تذكير بمتابعة فرصة: "+item.title),"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+ const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Forsaty//AR","CALSCALE:GREGORIAN","BEGIN:VEVENT","UID:"+item.id+"-"+dt+"@forsaty","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,""),"DTSTART;VALUE=DATE:"+dt,"DTEND;VALUE=DATE:"+end,"SUMMARY:"+clean("موعد متابعة: "+item.title),"DESCRIPTION:"+clean("راجع شروط الفرصة على المصدر الرسمي: "+item.url),"URL:"+item.url,"BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:"+clean("تذكير بمتابعة فرصة: "+item.title),"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
  const blob=new Blob([ics],{type:"text/calendar;charset=utf-8"}),u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="forsaty-reminder-"+dt+".ics";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
 }
 $("exportBtn").addEventListener("click",()=>{
